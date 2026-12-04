@@ -1,8 +1,8 @@
 {
   "name": "vibe-fixer",
   "displayName": "VibeFix (vibe-fixer.com)",
-  "version": "1.6.0",
-  "description": "App broke after publishing? VibeFix's AI agent fixes it in your code and tests the live app again so you see the result. Start with a free check.",
+  "version": "1.7.0",
+  "description": "AI agent: free app check even mid-build, then fixes in your code. Also Shopify theme accessibility fixes (ADA, WCAG).",
   "author": {
     "name": "VibeFix (vibe-fixer.com)",
     "url": "https://vibe-fixer.com"
@@ -16,7 +16,10 @@
     "sign-up",
     "live-app",
     "ai-agent",
-    "vibe-coding"
+    "vibe-coding",
+    "shopify",
+    "accessibility",
+    "wcag"
   ],
   "mcpServers": {
     "vibefix": {
@@ -27,5 +30,10 @@
       }
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "icon": "./icon.png",
+  "documentationUrl": "https://vibe-fixer.com/guides/what-is-vibefix",
+  "supportUrl": "https://vibe-fixer.com/support",
+  "privacyPolicyUrl": "https://vibe-fixer.com/privacy",
+  "termsOfServiceUrl": "https://vibe-fixer.com/terms"
 }

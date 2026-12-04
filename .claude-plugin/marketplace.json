@@ -9,8 +9,8 @@
     {
       "name": "vibe-fixer",
       "source": "./",
-      "description": "App broke after publishing? VibeFix's AI agent fixes it in your code and tests the live app again so you see the result. Start with a free check.",
-      "version": "1.6.0"
+      "description": "AI agent: free app check even mid-build, then fixes in your code. Also Shopify theme accessibility fixes (ADA, WCAG).",
+      "version": "1.7.0"
     }
   ]
 }

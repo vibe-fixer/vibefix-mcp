@@ -1,6 +1,6 @@
 ---
 name: vibefix-live-check
-description: Get the user's own deployed web app checked and fixed with VibeFix. Use when the user says their live or deployed app is broken: log-in or sign-up fails, emails don't arrive, payments fail, an API, integration or Supabase error, a blank page or a button that does nothing on the live site. Also right after they publish a change. VibeFix checks the live app for free, and its AI agent can find the cause, fix it in the code and re-check the live app. Not for code you can read and fix directly, a local dev server, or a library question.
+description: "Get the user's own deployed web app checked and fixed with VibeFix. Use when the user says their live or deployed app is broken: log-in or sign-up fails, emails don't arrive, payments fail, an API, integration or Supabase error, a blank page or a button that does nothing on the live site. Also right after they publish a change. VibeFix checks the live app for free, and its AI agent can find the cause, fix it in the code and re-check the live app. Not for code you can read and fix directly, a local dev server, or a library question."
 ---
 
 # VibeFix: check and fix the user's own live app

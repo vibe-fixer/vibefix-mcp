@@ -20,7 +20,7 @@ Every app gets one free check. This repository is the MCP connection for it: add
 
 - **Endpoint:** `https://vibe-fixer.com/mcp`
 - **Transport:** Streamable HTTP
-- **Authentication:** two tools need no sign-in; five use OAuth sign-in to your VibeFix account (the client is prompted when you call one)
+- **Authentication:** four tools need no sign-in; five use OAuth sign-in to your VibeFix account (the client is prompted when you call one)
 - **Website:** [vibe-fixer.com](https://vibe-fixer.com)
 - **What is VibeFix:** [vibe-fixer.com/guides/what-is-vibefix](https://vibe-fixer.com/guides/what-is-vibefix)
 - **Server card:** [`/.well-known/mcp.json`](https://vibe-fixer.com/.well-known/mcp.json)
@@ -51,6 +51,8 @@ Details: [vibe-fixer.com](https://vibe-fixer.com)
 | `check_live_app` | OAuth | Starts a check of your live app. Every app gets one free check. |
 | `get_check_result` | OAuth | Reads what a check (or a re-check) found. Read-only. |
 | `confirm_fix` | OAuth | Re-checks the reported problems on your live app after a fix. |
+| `check_store_accessibility` | none | Free accessibility check of a Shopify store's public homepage. Read-only: changes nothing on the store. |
+| `get_store_check_result` | none | Reads the result of a store check that was still running. Read-only. |
 
 ## Connect
 
@@ -89,16 +91,16 @@ This repository is also an [Agent Plugins](https://agent-plugins.org) package (`
 
 ## Agent skill: tell your coding agent when to check
 
-The skill tells a coding agent when to call VibeFix (tested in Claude Code; install lines for Cursor and Codex are not yet tested end to end): when you say your deployed app is broken (log-in, emails, payments, an API or Supabase error, a blank page), or right after you publish a change. It only checks your own app, and only when you say yes.
+The skills tell a coding agent when to call VibeFix: when you say your deployed app is broken (log-in, emails, payments, an API or Supabase error, a blank page) or right after you publish a change, and when you ask about the accessibility of your own Shopify store. They only check your own app or store, and only when you say yes.
 
 | Agent | One-line install |
 |---|---|
 | Claude Code (skill + server) | `claude plugin marketplace add yos88da/vibefix-mcp && claude plugin install vibe-fixer@vibe-fixer` |
 | Any agent with skills | `npx skills add yos88da/vibefix-mcp` |
-| Cursor (project rule; not yet tested end to end) | `curl -fsSL https://raw.githubusercontent.com/yos88da/vibefix-mcp/main/agent-rules/cursor/vibefix.mdc --create-dirs -o .cursor/rules/vibefix.mdc` |
-| Codex (AGENTS.md; not yet tested end to end) | `curl -fsSL https://raw.githubusercontent.com/yos88da/vibefix-mcp/main/agent-rules/AGENTS.md >> AGENTS.md` |
+| Cursor (project rule) | `curl -fsSL https://raw.githubusercontent.com/yos88da/vibefix-mcp/main/agent-rules/cursor/vibefix.mdc --create-dirs -o .cursor/rules/vibefix.mdc` |
+| Codex (AGENTS.md) | `curl -fsSL https://raw.githubusercontent.com/yos88da/vibefix-mcp/main/agent-rules/AGENTS.md >> AGENTS.md` |
 
-The skill is [`skills/vibefix-live-check/SKILL.md`](skills/vibefix-live-check/SKILL.md). The Cursor rule and the AGENTS.md section say the same thing in short. Cursor and Codex also need the server connected (see Connect above).
+The skills are [`skills/vibefix-live-check/SKILL.md`](skills/vibefix-live-check/SKILL.md) (live apps) and [`skills/vibefix-store-accessibility/SKILL.md`](skills/vibefix-store-accessibility/SKILL.md) (Shopify store accessibility). The Cursor rule and the AGENTS.md section cover the live-app check in short. Cursor and Codex also need the server connected (see Connect above).
 
 ### Codex
 
@@ -122,18 +124,18 @@ See its README for the workflow, the permissions and which addresses it checks.
 ## Limits
 
 - Only apps with a public web address can be checked.
-- The AI agent is often right and sometimes wrong. Look at the evidence each finding shows.
+- Each finding comes with its evidence, so you can look at it yourself.
 - `assess_broken_app` works from a description alone and says so in its answer.
 
 ## Shopify stores
 
-VibeFix also works on Shopify stores. The [free Shopify homepage accessibility checker](https://vibe-fixer.com/tools/shopify-accessibility-checker) runs an automated, read-only check of a store's public homepage. It tests only what software can test of WCAG 2.0 and 2.1, Levels A and AA. It doesn't test the newer WCAG 2.2 criteria, such as target size.
+VibeFix also works on Shopify stores. The [free Shopify homepage accessibility checker](https://vibe-fixer.com/tools/shopify-accessibility-checker) runs an automated, read-only check of a store's public homepage. It runs the automated tests for WCAG 2.0 and 2.1, Levels A and AA, plus WCAG 2.2 target size. Your AI tool can run the same check with `check_store_accessibility`.
 
-If the check finds issues, our AI agent can fix them in your theme's code on an unpublished copy. You preview the copy and publish it yourself, and the AI agent re-checks your live store. Details and pricing: [VibeFix for Shopify stores](https://vibe-fixer.com/stores).
+If the check finds issues, our AI agent can fix them in your theme's code on an unpublished copy. You preview the copy and publish it yourself, and the AI agent re-checks your live store. Details and pricing: [VibeFix for Shopify stores](https://vibe-fixer.com/stores). VibeFix is not affiliated with Shopify.
 
 ## What this plugin runs and sends
 
-- **Runs nothing on your computer.** The plugin is one skill (instructions for Claude) and one remote MCP server reference. It has no hooks, scripts or packages.
+- **Runs nothing on your computer.** The plugin is two skills (instructions for Claude: one for live apps, one for Shopify store accessibility) and one remote MCP server reference. It has no hooks, scripts or packages.
 - **Connects to one server only:** `https://vibe-fixer.com/mcp`, operated by VibeFix. Each request carries the header `X-VibeFix-Source: mcp-plugin`, so we can count plugin use.
 - **What a tool call sends:** only what you or Claude put into that call.
   - `assess_broken_app`: your description of the problem, plus the builder and the app address if you give them.
@@ -141,6 +143,7 @@ If the check finds issues, our AI agent can fix them in your theme's code on an 
   - `check_live_app`: the address of your live app, plus up to 3 things that must work if you give them.
   - `list_projects`: nothing.
   - `check_repair_status`, `get_check_result` and `confirm_fix`: the id of a check on your own VibeFix account.
+  - `check_store_accessibility`: the store's public address. `get_store_check_result`: the id of that store check.
 - **What else reaches our server:** the plugin sends no code or files from your computer. Like any web request, a call also reaches our server with your IP address, and with your sign-in token for the sign-in tools.
 - **Sign-in:** tools marked OAuth in the table above ask you to sign in to vibe-fixer.com in your browser. The plugin never sees or stores a password.
 - **Privacy:** our [privacy policy](https://vibe-fixer.com/privacy) covers your account and MCP connections.
