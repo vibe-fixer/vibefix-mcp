@@ -153,3 +153,15 @@ If the check finds issues, our AI agent can fix them in your theme's code on an 
 Privacy: [vibe-fixer.com/privacy](https://vibe-fixer.com/privacy). Terms: [vibe-fixer.com/terms](https://vibe-fixer.com/terms). Support: [help@vibe-fixer.com](mailto:help@vibe-fixer.com).
 
 This repository contains documentation, plugin metadata and the agent skill only. The service itself is at vibe-fixer.com.
+
+## Guides
+
+- [Fix Lovable app not working: 16 fixes](https://vibe-fixer.com/guides/fix-broken-lovable-app)
+- [Base44 support: who to contact and how to fix your app](https://vibe-fixer.com/guides/base44-support)
+- [Lovable support: who to contact and how to fix your app](https://vibe-fixer.com/guides/lovable-support)
+- [Bolt.new support: who to contact and how to fix your app](https://vibe-fixer.com/guides/bolt-support)
+- [Replit expert: what Replit offers, and who else can help](https://vibe-fixer.com/guides/replit-expert)
+- [Fix my app: free check, then a fix in your code](https://vibe-fixer.com/guides/fix-my-app)
+- [Vibe code cleanup: what it involves, what it costs](https://vibe-fixer.com/guides/vibe-code-cleanup)
+- [accessiBe alternative for Shopify: 3 types, with prices](https://vibe-fixer.com/guides/accessibe-alternative-shopify)
+- [Free Shopify Accessibility Checker (Homepage)](https://vibe-fixer.com/tools/shopify-accessibility-checker)
